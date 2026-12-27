@@ -127,6 +127,27 @@
 }
 
 .nav-readme{color:#31785d;font-weight:800}.nav-readme:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* V5.1: Make the local photo picker visible at the top of the page. */
+.intro{grid-template-columns:minmax(0,1.25fr) minmax(0,.88fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.intro>div{min-width:0}
+.intro-picker{width:100%;max-width:470px;justify-self:center;align-self:center;min-width:0}
+.intro-picker .dropzone{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;min-height:218px;padding:20px 16px 16px;border:2px dashed #9eb5a3;border-radius:16px;background:#fffefa;box-shadow:0 6px 22px #223a2a08}
+.intro-picker .dropzone.drag-over{border-color:#31785d;background:#e4f0e2;box-shadow:0 0 0 3px #31785d22}
+.intro-picker .drop-icon{width:52px;height:52px;border-radius:13px;background:#e4ebdf;color:#375e44;margin-bottom:3px}
+.intro-picker .drop-icon svg{width:29px;height:29px}
+.intro-picker .dropzone strong{font-size:clamp(16px,1.5vw,20px);line-height:1.2;overflow-wrap:anywhere}
+.intro-picker .dropzone small{font-size:12px;line-height:1.4}
+.drop-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px 0 3px;width:100%}
+.intro-picker .drop-actions .btn{min-height:42px;font-size:13px;padding:8px 13px}
+.intro-picker .drop-privacy{color:#315b45;font-weight:650;line-height:1.4}
+.drop-privacy .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#38845d;margin-right:3px;vertical-align:1px}
+.drop-privacy-detail{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.intro-picker .notice{font:12px/1.45 system-ui,sans-serif;margin:7px 2px 0;min-height:0;max-width:none;color:#516257;text-align:center;overflow-wrap:anywhere}
+.intro-picker .notice[data-kind="warning"]{color:#95551d}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr);gap:18px}.intro-picker{max-width:none}.intro-picker .dropzone{min-height:0;padding:16px 12px}.intro-picker .drop-icon{width:44px;height:44px}.intro-picker .drop-icon svg{width:25px;height:25px}}
+@media(max-width:360px){.intro-picker .drop-actions .btn{font-size:12px;padding:8px 9px}}
+
 </style>
 </head>
 <body>
@@ -154,7 +175,19 @@
 </nav></div></header>
 <main id="main">
 <div class="wrap" id="top">
-<section class="intro" aria-labelledby="page-title"><div><h1 id="page-title">Your memories.<br><em>Beautifully framed.</em></h1><p>Bring your favourite photos to life with a personal, animated photo wall. Open a folder, sit back and enjoy — right in your browser.</p></div><div class="privacy-badge"><span class="dot"></span> No uploads · No account</div></section>
+<section class="intro" aria-labelledby="page-title"><div><h1 id="page-title">Your memories.<br><em>Beautifully framed.</em></h1><p>Bring your favourite photos to life with a personal, animated photo wall. Open a folder, sit back and enjoy — right in your browser.</p></div><div class="intro-picker">
+  <div class="dropzone" id="dropzone" role="group" aria-labelledby="dropTitle" aria-describedby="dropFormats dropPrivacy">
+    <span class="drop-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-folder"/></svg></span>
+    <strong id="dropTitle">Drop your photos or folder here</strong>
+    <small id="dropFormats">JPG, PNG, WebP, GIF, SVG and more.</small>
+    <div class="drop-actions">
+      <button class="btn primary" id="dropChoose" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-image"/></svg> Browse files</button>
+      <button class="btn" id="dropFolder" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-folder"/></svg> Select folder</button>
+    </div>
+    <small class="drop-privacy" id="dropPrivacy"><span class="dot" aria-hidden="true"></span> Your photos stay in your browser.<span class="drop-privacy-detail">No uploads · No account</span></small>
+  </div>
+  <p class="notice" id="notice" role="status" aria-live="polite"></p>
+</div></section>
 <section class="studio" id="frame" aria-label="Digital photo frame">
 <div class="input-bar">
 <div class="input-buttons">
@@ -213,11 +246,6 @@
 <label class="check"><input id="shuffleCheck" type="checkbox"> Shuffle</label>
 
 </div>
-<div class="dropzone" id="dropzone">
-<div class="drop-left"><span class="drop-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-upload"/></svg></span><span><strong>Drop your photos or an entire folder here</strong><small>JPG, PNG, WebP, GIF, SVG and other browser-readable images. On phones, select multiple photos.</small></span></div>
-<button class="btn" id="dropChoose" type="button">Browse files</button>
-</div>
-<p class="notice" id="notice" role="status" aria-live="polite"></p>
 </section>
 <div class="lower">
 <section class="info" id="how"><h2>Make any screen a photo frame.</h2><p>Use your own laptop, tablet or phone. No installation or subscription is needed.</p><div class="steps"><div><strong>Choose your memories</strong><span>Drop images or select a folder from your device.</span></div><div><strong>Make it your own</strong><span>Choose a layout, playback speed and image fit.</span></div><div><strong>Sit back and enjoy</strong><span>Play fullscreen, or tap a side photo to bring it to the centre.</span></div></div><div class="shortcuts"><kbd>←</kbd> <kbd>→</kbd> Navigate &nbsp; <kbd>Space</kbd> Play / pause &nbsp; <kbd>F</kbd> Fullscreen</div></section>
@@ -271,7 +299,7 @@ const safeName=n=>String(n||"Untitled photo").replace(/[\x00-\x1f\x7f]/g,"");
 const supportedExt=/\.(jpe?g|jfif|png|gif|webp|avif|bmp|svg|ico|heic|heif|tiff?)$/i;
 const isImage=f=>f&&((f.type||"").startsWith("image/")||supportedExt.test(f.name||""));
 function notice(message="",kind=""){ $("notice").textContent=message;$("notice").dataset.kind=kind; }
-function restoreUI(){ $("chooseFiles").disabled=busy;$("chooseFolder").disabled=busy||!("webkitdirectory" in $("folderInput"));$("dropChoose").disabled=busy; }
+function restoreUI(){ $("chooseFiles").disabled=busy;$("chooseFolder").disabled=busy||!("webkitdirectory" in $("folderInput"));$("dropChoose").disabled=busy;$("dropFolder").disabled=busy||!("webkitdirectory" in $("folderInput")); }
 function clearRendered(){for(const img of allImgs){img.onload=null;img.onerror=null;img.removeAttribute("src");delete img.dataset.key;img.hidden=true;} }
 function releaseItems(){clearRendered();for(const item of items){if(item.objectURL){URL.revokeObjectURL(item.objectURL);item.objectURL=null;}}items=[];}
 function urlFor(item){if(item.url)return item.url;return item.objectURL||(item.objectURL=URL.createObjectURL(item.file));}
@@ -291,8 +319,8 @@ function go(n){if(items.length<2)return;index=mod(n,items.length);render();resta
 function toggle(){if(items.length<2)return;playing=!playing;if(playing){wakeRetryAt=0;if(voiceEnabled&&voiceBlocked){voiceBlocked=false;spokenCycle=-1;}}restart();}
 async function importFiles(files, token=++activeLoad){if(token!==activeLoad)return;busy=false;restoreUI();let all=Array.from(files||[]), accepted=all.filter(isImage);if(!accepted.length){notice("No readable image files were selected. Try JPG, PNG, WebP or another supported image format.","warning");return;}accepted.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,undefined,{numeric:true,sensitivity:"base"}));resetMemory();wakeRetryAt=0;releaseItems();demo=false;failed=0;items=accepted.map((file,order)=>({id:++nextID,name:safeName(file.name),order,file,objectURL:null}));if($("shuffleCheck").checked)shuffleArray(items);index=0;playing=items.length>1;const ignored=all.length-accepted.length;notice(ignored?ignored+" non-image file"+(ignored===1?" was":"s were")+" ignored. Images are displayed from your device.":"Your photos are being displayed locally. No upload is performed.");render();restart();}
 async function readEntry(entry,token){if(!entry||token!==activeLoad)return[];if(entry.isFile)return await new Promise(resolve=>entry.file(f=>resolve([f]),()=>resolve([])));if(entry.isDirectory){const reader=entry.createReader();const result=[];for(;;){if(token!==activeLoad)break;const batch=await new Promise(resolve=>reader.readEntries(resolve,()=>resolve([])));if(!batch.length)break;for(const child of batch)result.push(...await readEntry(child,token));}return result;}return[];}
-async function handleDrop(event){event.preventDefault();dragging=0;document.querySelector(".studio").classList.remove("drag-over");const dt=event.dataTransfer;if(!dt)return;const token=++activeLoad;const fallback=Array.from(dt.files||[]);let entries=[];try{entries=Array.from(dt.items||[]).filter(i=>i.kind==="file").map(i=>typeof i.webkitGetAsEntry==="function"?i.webkitGetAsEntry():null).filter(Boolean);}catch{}busy=true;restoreUI();notice("Reading selected files and folders on your device…");try{let files=[];if(entries.length){for(const e of entries){if(token!==activeLoad)return;files.push(...await readEntry(e,token));}}if(!files.length)files=fallback;if(token===activeLoad)await importFiles(files,token);}catch{if(token===activeLoad){busy=false;restoreUI();notice("The dropped folder could not be read. Use Select folder or Select photos instead.","warning");}}}
-$("chooseFiles").addEventListener("click",()=>$("filesInput").click());$("dropChoose").addEventListener("click",()=>$("filesInput").click());$("chooseFolder").addEventListener("click",()=>$("folderInput").click());
+async function handleDrop(event){event.preventDefault();dragging=0;document.querySelector(".studio").classList.remove("drag-over");$("dropzone").classList.remove("drag-over");const dt=event.dataTransfer;if(!dt)return;const token=++activeLoad;const fallback=Array.from(dt.files||[]);let entries=[];try{entries=Array.from(dt.items||[]).filter(i=>i.kind==="file").map(i=>typeof i.webkitGetAsEntry==="function"?i.webkitGetAsEntry():null).filter(Boolean);}catch{}busy=true;restoreUI();notice("Reading selected files and folders on your device…");try{let files=[];if(entries.length){for(const e of entries){if(token!==activeLoad)return;files.push(...await readEntry(e,token));}}if(!files.length)files=fallback;if(token===activeLoad)await importFiles(files,token);}catch{if(token===activeLoad){busy=false;restoreUI();notice("The dropped folder could not be read. Use Select folder or Select photos instead.","warning");}}}
+$("chooseFiles").addEventListener("click",()=>$("filesInput").click());$("dropChoose").addEventListener("click",()=>$("filesInput").click());$("chooseFolder").addEventListener("click",()=>$("folderInput").click());$("dropFolder").addEventListener("click",()=>$("folderInput").click());
 for(const input of [$("filesInput"),$("folderInput")])input.addEventListener("change",()=>{const files=Array.from(input.files||[]);input.value="";if(files.length)importFiles(files);});
 $("demoBtn").addEventListener("click",initDemo);$("clearBtn").addEventListener("click",reset);
 $("prevBtn").addEventListener("click",()=>go(index-1));$("nextBtn").addEventListener("click",()=>go(index+1));$("playBtn").addEventListener("click",toggle);
@@ -315,7 +343,14 @@ $("customInterval").addEventListener("input",applyDuration);
 $("customInterval").addEventListener("change",applyDuration);
 $("voiceSpeed").addEventListener("change",e=>{voiceMode=e.target.value;stopSpeech();spokenCycle=-1;maybeSpeakCurrent();});
 $("shuffleCheck").addEventListener("change",e=>{const current=items[index];items=e.target.checked?shuffleArray(items.slice()):originalOrder();index=current?items.findIndex(i=>i.id===current.id):0;render();restart();});
-const studio=document.querySelector(".studio");studio.addEventListener("dragenter",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files")){e.preventDefault();dragging++;studio.classList.add("drag-over");}});studio.addEventListener("dragover",e=>{e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect="copy";});studio.addEventListener("dragleave",()=>{if(--dragging<=0){dragging=0;studio.classList.remove("drag-over");}});studio.addEventListener("drop",handleDrop);
+const studio=document.querySelector(".studio");
+for(const target of [studio,$("dropzone")]){
+  let depth=0;
+  target.addEventListener("dragenter",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files")){e.preventDefault();depth++;target.classList.add("drag-over");}});
+  target.addEventListener("dragover",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files")){e.preventDefault();e.dataTransfer.dropEffect="copy";}});
+  target.addEventListener("dragleave",()=>{if(--depth<=0){depth=0;target.classList.remove("drag-over");}});
+  target.addEventListener("drop",e=>{depth=0;target.classList.remove("drag-over");handleDrop(e);});
+}
 window.addEventListener("dragover",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files"))e.preventDefault();});window.addEventListener("drop",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files"))e.preventDefault();});
 function fullscreenUI(){const active=document.fullscreenElement===stage||theatre;$("fullText").textContent=active?"Exit fullscreen":"Fullscreen";$("fullIcon").setAttribute("href",active?"#i-exit":"#i-full");$("fullBtn").title=active?"Exit fullscreen (Esc)":"Fullscreen (F)";}
 async function full(){if(document.fullscreenElement===stage){try{await document.exitFullscreen();}catch{}fullscreenUI();return;}if(theatre){theatre=false;stage.classList.remove("theatre");document.body.style.overflow="";fullscreenUI();return;}try{if(stage.requestFullscreen){await stage.requestFullscreen();if(document.fullscreenElement===stage){fullscreenUI();return;}}}catch{}theatre=true;stage.classList.add("theatre");document.body.style.overflow="hidden";fullscreenUI();}
@@ -621,7 +656,7 @@ document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.rep
 let startTouch=null;gallery.addEventListener("touchstart",e=>{const p=e.changedTouches[0];startTouch={x:p.clientX,y:p.clientY};},{passive:true});gallery.addEventListener("touchend",e=>{if(!startTouch)return;const p=e.changedTouches[0], dx=p.clientX-startTouch.x,dy=p.clientY-startTouch.y;startTouch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)go(index+(dx<0?1:-1));},{passive:true});
 $("menuToggle").addEventListener("click",()=>{const open=$("primaryNav").classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open));});
 $("primaryNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("primaryNav").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");}));
-$("year").textContent=String(new Date().getFullYear());if(!("webkitdirectory" in $("folderInput"))){$("chooseFolder").title="Folder picker unavailable in this browser; select individual photos instead.";}gallery.classList.toggle("contain",$("fitSelect").value==="contain");
+$("year").textContent=String(new Date().getFullYear());if(!("webkitdirectory" in $("folderInput"))){$("chooseFolder").title=$("dropFolder").title="Folder picker unavailable in this browser; select individual photos instead.";}gallery.classList.toggle("contain",$("fitSelect").value==="contain");
 initDemo();
 </script>
 </body>
