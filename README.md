@@ -34,10 +34,10 @@ This is the DeTLeng approach to human–AI collaboration: the human directs the 
 | --- | --- |
 | 📁 Local photo selection | Select multiple images, choose a folder where supported, or drag and drop files and folders. |
 | 🖼 Photo wall | Centre-focus, single-image and mosaic layouts with previous/next navigation and fullscreen. |
-| 🎨 Embedded demo | Twelve original SVG illustrations; demo-only guidance invites the user to select their own photos. |
+| 🎨 Embedded demo | Choose 12 original SVG illustrations, 46 Langdock research SVG slides, or all 58. Photo-demo guidance stays off the research artwork. |
 | 📐 Fit to Screen | Show complete portrait or landscape photos without cropping; optional Fill Frame mode. |
-| ⏱ Smart timer | 3, 6 or 9 seconds, or custom whole-second durations from 1 to 3,600. Default: 3 seconds. |
-| 🔊 Speaking Memories | Ten fixed English messages rotate beneath the photos. Browser speech attempts to start automatically; a speaker control enables, mutes or retries speech. |
+| ⏱ Smart timer | 3, 6 or 9 seconds, or custom whole-second durations from 1 to 3,600. Default: 3 seconds for photos; 9 seconds for research and combined demos until a duration is chosen. |
+| 🔊 Speaking Memories | Ten fixed English messages rotate beneath the photos; research slides narrate their own public headings. Browser speech attempts to start automatically; a speaker control enables, mutes or retries speech. |
 | 🗣 Voice speed | Auto, Slow, Normal and Fast; auto adjusts the estimated speaking rate using slide duration. |
 | ☀ Screen protection | Requests a native Screen Wake Lock while a visible slideshow plays; monitors the lock, tries to recover it and uses an embedded silent-video compatibility fallback where appropriate. |
 | 🔀 Playback controls | Play/pause, shuffle, manual navigation, fullscreen and keyboard shortcuts. |
@@ -46,13 +46,13 @@ This is the DeTLeng approach to human–AI collaboration: the human directs the 
 ## 🚀 Try it
 
 1. Open [myframe.detleng.com](https://myframe.detleng.com/).
-2. Explore **Try Demo**, or select your own photos or a folder.
+2. Choose **Demo album** (Original illustrations / Langdock research / All illustrations), click **Try demo** to replay it, or select your own photos or a folder.
 3. Choose the layout, picture fit and slide duration.
 4. Switch the English voice on or off using the speaker control.
 5. Enjoy fullscreen mode. Pause or clear the photos whenever you wish.
 
 > [!NOTE]
-> In demo mode, the overlays explain how to select photos. They disappear automatically when personal photos are displayed. Small phone thumbnails use a compact Demo Preview label.
+> In the original photo demo, the overlays explain how to select photos. They disappear automatically when personal photos or research slides are displayed. Small phone thumbnails use a compact Demo Preview label.
 
 ## 🛠 How this website was built
 
@@ -108,6 +108,17 @@ This is the DeTLeng approach to human–AI collaboration: the human directs the 
 
 </details>
 
+<details>
+<summary><strong>V5.1 — Research Demo Edition</strong></summary>
+
+- Preserves all 12 original illustrations and ten Speaking Memories phrases.
+- Integrates all 46 original SVGs from [DeTLeng Research V2.5.3](https://research.detleng.com/) in their original order, with no external image requests.
+- Adds three selectable albums: 12 original illustrations, 46 research slides, or all 58.
+- Speaks the public research heading for each research slide; personal filenames remain private.
+- Uses 9 seconds as the research/combined default, while respecting manually chosen durations.
+
+</details>
+
 ### Human + AI workflow
 
 ```mermaid
@@ -144,7 +155,7 @@ Responsive CSS gallery → slideshow controller
 | HTML5 + CSS | Responsive interface, layouts and embedded SVG artwork |
 | Vanilla JavaScript | Slideshow state, timer, file handling, controls and message rotation |
 | File API + Blob URLs | Read selected images locally; release temporary URLs when no longer needed |
-| Web Speech API | Read only the ten built-in English messages |
+| Web Speech API | Read only the ten built-in English messages or public research slide headings |
 | Screen Wake Lock API | Request screen-awake protection while playback is visible and active |
 | Embedded media | Silent best-effort backup for compatible browsers |
 | GitHub Pages | Serve the static files at the configured custom domain |
@@ -160,7 +171,7 @@ Responsive CSS gallery → slideshow controller
 
 **Your photos remain on your device.** The application uses local files and temporary object URLs. Its own content security policy blocks network connections and permits local image/media data. External portfolio links open their own websites if selected.
 
-The voice feature reads fixed public phrases — it does not inspect photos or send photo names to a speech engine. It prefers a device-local English voice, but a browser may use its own remote speech service for the fixed text.
+The voice feature reads fixed public phrases and research slide headings — it does not inspect photos or send personal photo names to a speech engine. It prefers a device-local English voice, but a browser may use its own remote speech service for the fixed text.
 
 <details>
 <summary><strong>Why might automatic voice not start?</strong></summary>
